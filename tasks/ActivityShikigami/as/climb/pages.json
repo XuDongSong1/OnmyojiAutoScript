@@ -22,8 +22,8 @@
   {
     "itemName": "to_battle_ap",
     "imageName": "climb_to_battle_ap.png",
-    "roiFront": "205,397,42,141",
-    "roiBack": "168,366,126,198",
+    "roiFront": "127,327,42,112",
+    "roiBack": "95,292,105,170",
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",

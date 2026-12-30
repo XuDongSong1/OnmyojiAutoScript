@@ -413,6 +413,8 @@ class NormalClimbAct:
         return remain
 
     def _enter_climb_battle(self, action_type: str) -> bool:
+        if action_type == 'ap':
+            return self._enter_ap_battle()
         click_times = 0
         max_times = random.randint(3, 5)
         fire_rule = self._climb_fire_rule(action_type)
@@ -434,6 +436,37 @@ class NormalClimbAct:
                 self.device.click_record_clear()
                 click_times += 1
                 logger.info(f'Try click fire, remain times[{max_times - click_times}]')
+
+    def _enter_ap_battle(self) -> bool:
+        """安可合战进场时红叉可能短暂出现，不代表体力或活动券不足。"""
+        deadline = time.monotonic() + 30
+        retry_at = 0.0
+        attempts = stable = 0
+        saw_overlay = False
+        while time.monotonic() < deadline:
+            self.screenshot()
+            if (self.is_in_battle(False)
+                    or self.match_page_once(pages.page_battle_prepare)
+                    or self.match_page_once(pages.page_battle)):
+                return True
+            if self.appear(GameUiAssets.I_ACTIVITY_GENERAL_CLOSE_RED):
+                if not saw_overlay:
+                    logger.info('AP entry: waiting for overlay to settle; not treating it as resource exhaustion')
+                saw_overlay = True
+                stable = 0
+            elif (attempts < 3 and time.monotonic() >= retry_at
+                  and self.match_page_once(pages.page_climb_ap) and self.appear(self.I_ACT_FIRE_AP)):
+                stable += 1
+                if stable >= 2 and self.appear_then_click(self.I_ACT_FIRE_AP, interval=0):
+                    self.device.click_record_clear()
+                    attempts += 1
+                    retry_at = time.monotonic() + 6
+                    logger.info(f'AP entry: challenge clicked ({attempts}/3); waiting for battle')
+                    stable = 0
+            else:
+                stable = 0
+            time.sleep(0.25)
+        raise GameStuckError(f'AP battle entry not confirmed: clicks={attempts}, saw_overlay={saw_overlay}')
 
     def _sync_climb_team_lock(self, action_type: str):
         unlock_rule = {

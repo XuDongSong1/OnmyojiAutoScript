@@ -42,8 +42,8 @@
   {
     "itemName": "fight_penta_disuse",
     "imageName": "climb_fight_penta_disuse.png",
-    "roiFront": "868,653,31,30",
-    "roiBack": "746,629,330,86",
+    "roiFront": "852,650,28,28",
+    "roiBack": "843,640,49,49",
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
@@ -102,8 +102,8 @@
   {
     "itemName": "climb_mode_ap",
     "imageName": "as_climb_mode_ap.png",
-    "roiFront": "1087,542,140,29",
-    "roiBack": "1071,495,186,218",
+    "roiFront": "874,22,32,37",
+    "roiBack": "857,12,69,59",
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
@@ -132,8 +132,8 @@
   {
     "itemName": "act_fire_ap",
     "imageName": "climb_act_fire_ap.png",
-    "roiFront": "1129,599,94,50",
-    "roiBack": "1080,530,192,190",
+    "roiFront": "1140,601,78,43",
+    "roiBack": "1114,573,133,92",
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",

@@ -2,8 +2,8 @@
   {
     "itemName": "page_check_activity",
     "imageName": "page_check_activity.png",
-    "roiFront": "250,198,52,144",
-    "roiBack": "225,165,110,210",
+    "roiFront": "1075,426,91,23",
+    "roiBack": "1045,402,155,70",
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
@@ -42,8 +42,8 @@
   {
     "itemName": "page_check_battle_ap",
     "imageName": "page_check_battle_ap.png",
-    "roiFront": "148,16,138,42",
-    "roiBack": "130,0,190,72",
+    "roiFront": "152,19,126,37",
+    "roiBack": "134,6,165,58",
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
@@ -82,10 +82,10 @@
   {
     "itemName": "main_goto_activity",
     "imageName": "page_main_goto_activity.png",
-    "roiFront": "1176,366,56,56",
-    "roiBack": "1150,180,120,380",
+    "roiFront": "840,316,29,29",
+    "roiBack": "715,257,274,177",
     "method": "Template matching",
-    "threshold": 0.75,
+    "threshold": 0.8,
     "profile": "High",
     "description": "庭院进入当前活动"
   },
